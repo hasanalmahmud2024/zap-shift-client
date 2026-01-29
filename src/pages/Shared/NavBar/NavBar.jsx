@@ -1,18 +1,30 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Logo from '../../../components/Logo/Logo';
 import { NavLink } from 'react-router';
+import { BsArrowUpRightCircleFill } from 'react-icons/bs';
 
 const NavBar = () => {
+    const [isOpen, setIsOpen] = useState(false);
     const links = <>
         <li><NavLink to={``}>Services</NavLink></li>
-        <li><NavLink to={``}>Coverage</NavLink></li>
+        <li><NavLink to={`/coverage`}>Coverage</NavLink></li>
+        <li><NavLink to={``}>About Us</NavLink></li>
+        <li><NavLink to={``}>Pricing</NavLink></li>
+        <li><NavLink to={``}>Blog</NavLink></li>
+        <li><NavLink to={``}>Contact</NavLink></li>
     </>
     return (
-        <div className="navbar bg-base-100 shadow-sm">
+        <div className="navbar fixed top-0 left-0 w-full z-50 bg-base-100 shadow-md rounded-3xl">
             <div className="navbar-start">
                 <div className="dropdown">
-                    <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
+                    <div tabIndex={0} onClick={() => setIsOpen(!isOpen)} role="button" className="lg:hidden shadow-none hover:scale-110 transition-transform">
+                        {/* hamburger icon */}
+                        <svg
+                            className="swap-off fill-current w-8 h-8"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 512 512">
+                            <path d="M64,384H448V341.33H64Zm0-106.67H448V234.67H64ZM64,128v42.67H448V128Z" />
+                        </svg>
                     </div>
                     <ul
                         tabIndex="-1"
@@ -20,7 +32,7 @@ const NavBar = () => {
                         {links}
                     </ul>
                 </div>
-                <a className="btn btn-ghost text-xl"><Logo></Logo></a>
+                <a className="ml-5 text-xl"><Logo></Logo></a>
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1">
@@ -36,8 +48,10 @@ const NavBar = () => {
                     </li> */}
                 </ul>
             </div>
-            <div className="navbar-end">
-                <a className="btn">Button</a>
+            <div className="navbar-end flex">
+                <a className="btn text-[#606060]">Sign In</a>
+                <a className="btn bg-primary ms-2">Sign Up</a>
+                <BsArrowUpRightCircleFill className="text-4xl bg-primary rounded-full hover:scale-110 transition-transform shadow-lg hover:shadow-xl" />
             </div>
         </div>
     );
