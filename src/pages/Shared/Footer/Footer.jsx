@@ -6,7 +6,7 @@ import { FaFacebook, FaLinkedin, FaYoutube } from 'react-icons/fa';
 
 const Footer = () => {
     return (
-        <footer className="footer footer-horizontal bg-black text-white footer-center p-10">
+        <footer className="w-[99.5%] mx-auto lg:my-1 footer footer-horizontal bg-black text-white footer-center p-10 rounded-lg">
             <aside>
                 <Logo></Logo>
                 <p className="">

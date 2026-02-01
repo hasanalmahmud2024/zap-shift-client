@@ -12,7 +12,6 @@ const Banner = () => {
 
     return (
         <Carousel
-            className="mt-18"
             autoPlay
             infiniteLoop
             showStatus={false}

@@ -8,13 +8,13 @@ const NavBar = () => {
     const links = <>
         <li><NavLink to={``}>Services</NavLink></li>
         <li><NavLink to={`/coverage`}>Coverage</NavLink></li>
-        <li><NavLink to={``}>About Us</NavLink></li>
+        <li><NavLink to={`/about-us`}>About Us</NavLink></li>
         <li><NavLink to={``}>Pricing</NavLink></li>
         <li><NavLink to={``}>Blog</NavLink></li>
         <li><NavLink to={``}>Contact</NavLink></li>
     </>
     return (
-        <div className="navbar fixed top-0 left-0 w-full z-50 bg-base-100 shadow-md rounded-3xl">
+        <div className="navbar fixed top-1 left-0 w-full z-50 shadow-lg rounded-xl bg-white border border-gray-200">
             <div className="navbar-start">
                 <div className="dropdown">
                     <div tabIndex={0} onClick={() => setIsOpen(!isOpen)} role="button" className="lg:hidden shadow-none hover:scale-110 transition-transform">
@@ -32,7 +32,7 @@ const NavBar = () => {
                         {links}
                     </ul>
                 </div>
-                <a className="ml-5 text-xl"><Logo></Logo></a>
+                <div className="ml-5 text-xl"><Logo></Logo></div>
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1">

@@ -1,24 +1,30 @@
 import React from 'react';
-import brandImg1 from '../../../assets/brands/casio.png'
-import brandImg2 from '../../../assets/brands/amazon.png'
-import brandImg3 from '../../../assets/brands/moonstar.png'
-import brandImg4 from '../../../assets/brands/star.png'
-import brandImg5 from '../../../assets/brands/start_people.png'
-import brandImg6 from '../../../assets/brands/randstad.png'
-import brandImg7 from '../../../assets/brands/amazon_vector.png'
+import casioImg from '../../../assets/brands/casio.png'
+import amazonImg1 from '../../../assets/brands/amazon.png'
+import moonstarImg from '../../../assets/brands/moonstar.png'
+import starImg from '../../../assets/brands/star.png'
+import start_peopleImg from '../../../assets/brands/start_people.png'
+import randstadImg from '../../../assets/brands/randstad.png'
+import amazon_vector from '../../../assets/brands/amazon_vector.png'
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 
 const Brands = () => {
     // Example logo URLs (replace with your actual logo paths)
     const logos = [
-        brandImg1,
-        brandImg2,
-        brandImg3,
-        brandImg4,
-        brandImg5,
-        brandImg6,
-        brandImg7,
+        amazonImg1,
+        casioImg,
+        moonstarImg,
+        starImg,
+        amazon_vector,
+        start_peopleImg,
+        randstadImg,
+        casioImg,
+        moonstarImg,
+        amazon_vector,
+        starImg,
+        start_peopleImg,
+        randstadImg,
     ];
 
     return (
@@ -45,8 +51,8 @@ const Brands = () => {
                 </h2>
                 <Swiper
                     modules={[Autoplay]}
-                    slidesPerView={3}
-                    spaceBetween={20}
+                    slidesPerView={4}
+                    spaceBetween={16}
                     grabCursor={true}
                     loop
                     centeredSlides
