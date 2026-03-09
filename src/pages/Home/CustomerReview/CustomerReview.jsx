@@ -70,7 +70,7 @@ const CustomerReview = () => {
             >
                 {testimonials.map((item) => (
                     <SwiperSlide key={item.id}>
-                       <ReviewCard item={item}></ReviewCard>
+                        <ReviewCard item={item}></ReviewCard>
                     </SwiperSlide>
                 ))}
             </Swiper>

@@ -12,7 +12,7 @@ import CustomerReview from '../CustomerReview/CustomerReview';
 
 const Home = () => {
     return (
-        <div className='w-[98%] mx-auto mt-20'>
+        <div className='w-[98%] mx-auto'>
             <Banner></Banner>
             <HowItWorks></HowItWorks>
             <OurServices></OurServices>

@@ -10,10 +10,10 @@ const Coverage = () => {
     const position = [23.6850, 90.3563]; // bangladesh 
     const mapRef = useRef(null);
 
-    const handleSearch = e =>{
+    const handleSearch = e => {
         e.preventDefault();
         const location = e.target.location.value;
-        const district = serviceCenters.find(c=> c.district.toLowerCase().includes(location.toLowerCase()))
+        const district = serviceCenters.find(c => c.district.toLowerCase().includes(location.toLowerCase()))
 
         if (district) {
             const cordi = [district.latitude, district.longitude];
@@ -24,7 +24,7 @@ const Coverage = () => {
     }
 
     return (
-        <div className='w-[98%] mx-auto p-6 bg-white mt-24 mb-16 rounded-2xl shadow-xl border border-gray-200'>
+        <div className='w-[98%] mx-auto p-6 bg-white rounded-2xl shadow-xl border border-gray-200'>
             <h3 className="text-4xl lg:text-5xl font-extrabold text-secondary my-8">We are available in 64 districts</h3>
 
             {/* search field */}

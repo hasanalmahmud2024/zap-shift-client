@@ -8,7 +8,7 @@ const ReviewCard = ({ item }) => {
         <div className={`card my-6 bg-base-100 w-64 p-3 shadow-2xl mx-auto transition-all duration-300 hover:scale-105 ${slide.isActive ? 'opacity-100 scale-100' : 'opacity-20 scale-95'}`}>
             <div className="card-body text-left">
                 <img src={quoteImg} alt="" className="w-12 h-12 opacity-70" />
-                <p className="italic font-semibold text-[#606060]">{item.text}</p>
+                <p className="italic font-semibold text-base-content">{item.text}</p>
                 <div className="border-b-2 border-dashed border-secondary opacity-70 my-2"></div>
                 <div className="flex items-center gap-5">
                     <div className="avatar">

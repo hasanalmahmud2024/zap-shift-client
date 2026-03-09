@@ -48,7 +48,7 @@ const Features = () => {
                         {/* Content (2/3 width) */}
                         <div className="md:w-2/3 py-6 px-6 text-center lg:text-left">
                             <h3 className="text-xl font-extrabold mb-2 text-secondary">{card.title}</h3>
-                            <p className="text-[#606060] font-medium text-sm">{card.description}</p>
+                            <p className="text-base-content font-medium text-sm">{card.description}</p>
                         </div>
                     </div>
                 ))}

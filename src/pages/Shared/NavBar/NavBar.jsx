@@ -1,30 +1,40 @@
-import React, { useState } from 'react';
 import Logo from '../../../components/Logo/Logo';
-import { NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';
 import { BsArrowUpRightCircleFill } from 'react-icons/bs';
+import useAuth from '../../../hooks/useAuth';
 
 const NavBar = () => {
-    const [isOpen, setIsOpen] = useState(false);
+    const { user, logOut } = useAuth();
+
     const links = <>
-        <li><NavLink to={``}>Services</NavLink></li>
+        {/* <li><NavLink to={``}>Services</NavLink></li> */}
         <li><NavLink to={`/coverage`}>Coverage</NavLink></li>
         <li><NavLink to={`/about-us`}>About Us</NavLink></li>
-        <li><NavLink to={``}>Pricing</NavLink></li>
-        <li><NavLink to={``}>Blog</NavLink></li>
-        <li><NavLink to={``}>Contact</NavLink></li>
+        {/* <li><NavLink to={``}>Pricing</NavLink></li> */}
+        <li><NavLink to={`/send-parcel`}>Send Parcel</NavLink></li>
+        {/* <li><NavLink to={``}>Contact</NavLink></li> */}
+        {
+            user && <>
+                <li><NavLink to={`/dashboard`}>My Dashboard</NavLink></li>
+
+            </>
+        }
     </>
+
+    const handleLogOut = () => {
+        logOut()
+            .then()
+            .catch(error => {
+                console.log(error);
+                alert(error.message)
+            })
+    }
     return (
         <div className="navbar fixed top-1 left-0 w-full z-50 shadow-lg rounded-xl bg-white border border-gray-200">
             <div className="navbar-start">
                 <div className="dropdown">
-                    <div tabIndex={0} onClick={() => setIsOpen(!isOpen)} role="button" className="lg:hidden shadow-none hover:scale-110 transition-transform">
-                        {/* hamburger icon */}
-                        <svg
-                            className="swap-off fill-current w-8 h-8"
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 512 512">
-                            <path d="M64,384H448V341.33H64Zm0-106.67H448V234.67H64ZM64,128v42.67H448V128Z" />
-                        </svg>
+                    <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
                     </div>
                     <ul
                         tabIndex="-1"
@@ -32,25 +42,19 @@ const NavBar = () => {
                         {links}
                     </ul>
                 </div>
-                <div className="ml-5 text-xl"><Logo></Logo></div>
+                <div className="ml-5 text-xl text-neutral"><Logo></Logo></div>
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1">
                     {links}
-                    {/* <li>
-                        <details>
-                            <summary>Parent</summary>
-                            <ul className="p-2 bg-base-100 w-40 z-1">
-                                <li><a>Submenu 1</a></li>
-                                <li><a>Submenu 2</a></li>
-                            </ul>
-                        </details>
-                    </li> */}
                 </ul>
             </div>
             <div className="navbar-end flex">
-                <a className="btn text-[#606060]">Sign In</a>
-                <a className="btn bg-primary ms-2">Sign Up</a>
+                {user ?
+                    <button onClick={handleLogOut} className="btn text-base-content">Log Out</button>
+                    : <Link to={'/auth/login'} className="btn text-base-content">Login</Link>
+                }
+                <Link to={'/be-a-rider'} className="btn bg-primary ms-2">Be a Rider</Link>
                 <BsArrowUpRightCircleFill className="text-4xl bg-primary rounded-full hover:scale-110 transition-transform shadow-lg hover:shadow-xl" />
             </div>
         </div>

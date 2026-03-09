@@ -20,7 +20,7 @@ const HowItWorks = () => {
                     >
                         <img src={bookingImg} className='w-12 ml-2' alt="" />
                         <h3 className="text-lg font-semibold mb-2">{step.title}</h3>
-                        <p className="text-[#606060] text-sm">{step.description}</p>
+                        <p className="text-base-content text-sm">{step.description}</p>
                     </div>
                 ))}
             </div>

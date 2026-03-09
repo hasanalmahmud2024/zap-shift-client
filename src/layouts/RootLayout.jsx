@@ -5,9 +5,11 @@ import NavBar from '../pages/Shared/NavBar/NavBar';
 
 const RootLayout = () => {
     return (
-        <div className='max-w-7xl mx-auto bg-slate-50'>
+        <div className='max-w-7xl mx-auto bg-base-300'>
             <NavBar></NavBar>
-            <Outlet></Outlet>
+            <div className='pt-20 pb-16'>
+                <Outlet></Outlet>
+            </div>
             <Footer></Footer>
         </div>
     );

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 @plugin "daisyui" {
   themes: light --default;
@@ -6,12 +6,15 @@
 @plugin "daisyui/theme" {
   name: "light";
   default: true;
-  --color-primary: #CAEB66;
-  --color-secondary: #03373D; /* blue-10 */
+  --color-primary: #caeb66; /* green-6 */
+  --color-primary-content: #1f1f1f; /* blue-12 */
+  --color-secondary: #03373d; /* blue-10 */
+  --color-neutral: #303030; /* black-10 */
+  --color-base-content: #606060; /* black-8 */
+  --color-base-300: #eaeced; /* dark */
+  --color-base-200: #f5f7f8; /* light */
+  --color-base-100: #fafbfc; /* lighter */
 }
-
-/*  #303030; text-color, black-10 */
-/*  #606060; text-color, black-8 */
 
 body {
   font-family: "Urbanist", sans-serif;
@@ -21,4 +24,8 @@ body {
 
 @utility btn {
   @apply rounded-lg hover:scale-105 transition-transform shadow-md hover:shadow-xl font-extrabold;
+}
+
+.active {
+  @apply bg-primary text-black rounded-lg;
 }

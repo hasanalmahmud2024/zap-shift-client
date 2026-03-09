@@ -5,11 +5,11 @@ import authImage from '../assets/authImage.png'
 
 const AuthLayout = () => {
     return (
-        <div className='max-w-7xl mx-auto'>
+        <div className='max-w-7xl mx-auto bg-base-200'>
             <div className='flex'>
                 {/* Left Side */}
                 <div className='flex-1 flex flex-col space-y-10 min-h-screen'>
-                    <div className="px-12 pt-10">
+                    <div className="px-12 pt-6">
                         <Logo />
                     </div>
                     <div className="flex-1">

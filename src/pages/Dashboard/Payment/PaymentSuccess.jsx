@@ -1,0 +1,37 @@
+import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router';
+import useAxiosSecure from '../../../hooks/useAxiosSecure';
+
+const PaymentSuccess = () => {
+    const [searchParams] = useSearchParams();
+    const [paymentInfo, setPaymentInfo] = useState({});
+    const sessionId = searchParams.get('session_id');
+    const axiosSecure =  useAxiosSecure();
+    // console.log(sessionId);
+
+    useEffect(() => {
+        if (sessionId) {
+            axiosSecure.patch(`/payment-success?session_id=${sessionId}`)
+            .then(res=>{
+                console.log(res.data);
+                setPaymentInfo({
+                    trackingId: res.data.trackingId,
+                    transactionId: res.data.transactionId,
+                })
+            })
+        }
+    }, [axiosSecure, sessionId]);
+
+    return (
+        <div>
+            <h2 className="text-4xl text-center font-bold my-6">Payment Successful</h2>
+
+            <div className="text-center">
+                <p>Your Transaction Id: {paymentInfo?.transactionId}</p>
+                <p>Your Tracking Id: {paymentInfo?.trackingId}</p>
+            </div>
+        </div>
+    );
+};
+
+export default PaymentSuccess;

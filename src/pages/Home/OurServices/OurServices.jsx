@@ -15,7 +15,6 @@ const OurServices = () => {
         <section className="p-16 bg-secondary text-center rounded-2xl">
             <h2 className="text-white text-4xl font-bold mb-6">Our Services</h2>
             <p className='text-white mb-8 lg:px-32'>Enjoy fast, reliable parcel delivery with real-time tracking and zero hassle. From personal packages to business shipments — we deliver on time, every time.</p>
-            
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-12 mx-auto">
                 {services.map((service, index) => (
                     <div
@@ -24,7 +23,7 @@ const OurServices = () => {
                     >
                         <img src={serviceImg} className='w-12 mx-auto' alt="" />
                         <h3 className="text-lg text-secondary font-semibold mb-2">{service.title}</h3>
-                        <p className="text-[#606060] text-sm">{service.description}</p>
+                        <p className="text-base-content text-sm">{service.description}</p>
                     </div>
                 ))}
             </div>

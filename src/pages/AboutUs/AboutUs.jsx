@@ -2,10 +2,10 @@ import React from 'react';
 
 const AboutUs = () => {
     return (
-        <div className='w-[98%] mx-auto px-6 py-10 bg-white mt-24 mb-16 rounded-2xl shadow-xl border border-gray-200'>
+        <div className='w-[98%] mx-auto px-6 py-10 bg-white rounded-2xl shadow-xl border border-gray-200'>
             <div className='space-y-5 '>
                 <h2 className="text-5xl text-secondary font-extrabold">About Us</h2>
-                <p className='text-sm text-[#606060]'>Enjoy fast, reliable parcel delivery with real-time tracking and zero hassle. <br /> From personal packages to business shipments — we deliver on time, every time.</p>
+                <p className='text-sm text-base-content'>Enjoy fast, reliable parcel delivery with real-time tracking and zero hassle. <br /> From personal packages to business shipments — we deliver on time, every time.</p>
             </div>
 
             {/* divider */}
@@ -13,7 +13,7 @@ const AboutUs = () => {
 
             <div>
                 {/*daisyUI: name of each tab group should be unique */}
-                <div className="tabs text-[#606060]">
+                <div className="tabs text-base-content">
                     <input type="radio" name="my_tabs_2" className="tab text-2xl font-bold checked:text-[#5B6A2E] hover:text-[#5B6A2E]" aria-label="Story" />
                     <div className="tab-content border-base-300 bg-base-100 p-10">
                         <p>Founded with a simple idea — delivery should be effortless — our journey began with a small team and a big ambition. What started as a local delivery service quickly evolved into a trusted logistics platform serving thousands of customers. By combining technology, operational excellence, and a customer-first mindset, we've grown into a reliable partner for individuals and businesses alike.</p>
