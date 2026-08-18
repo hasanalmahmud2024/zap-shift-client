@@ -1,14 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useLocation, useNavigate } from 'react-router';
 import useAuth from '../../../hooks/useAuth';
 import axios from 'axios';
 import useAxiosSecure from '../../../hooks/useAxiosSecure';
 import SocialLogin from '../../../components/SocialLogin/SocialLogin';
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+
 
 const Register = () => {
     const { register, handleSubmit, formState: { errors } } = useForm();
     const { registerUser, updateUserProfile } = useAuth();
+    const [showPassword, setShowPassword] = useState(false);
     const location = useLocation();
     const navigate = useNavigate();
     const axiosSecure = useAxiosSecure();
@@ -63,7 +66,9 @@ const Register = () => {
             })
     }
 
-
+    const togglePasswordVisibility = () => {
+        setShowPassword((prev) => !prev);
+    };
 
     return (
         <div className="card bg-base-100 w-full max-w-sm shrink-0 mx-auto">
@@ -89,20 +94,34 @@ const Register = () => {
 
                         {/* password */}
                         <label className="label text-black font-semibold text-[16px]">Password</label>
-                        <input type="password" {...register('password', {
-                            required: 'Password required',
-                            minLength: {
-                                value: 6,
-                                message: 'Password must be at least 6 characters'
-                            },
-                            validate: {
-                                hasLower: v => /[a-z]/.test(v) || 'Password must have lowercase',
-                                hasUpper: v => /[A-Z]/.test(v) || 'Password must have uppercase',
-                                hasNumber: v => /\d/.test(v) || 'Password must have a number',
-                                hasSpecial: v => /[@$!%*?&]/.test(v) || 'Password must have a special character'
-                            }
-                        })} className="input" placeholder="Password" />
-                        {errors.password && <p className="text-red-500">{errors.password.message}</p>}
+                        <div className="relative">
+                            <input type={showPassword ? 'text' : 'password'} {...register('password', {
+                                required: 'Password required',
+                                minLength: {
+                                    value: 6,
+                                    message: 'Password must be at least 6 characters'
+                                },
+                                validate: {
+                                    hasLower: v => /[a-z]/.test(v) || 'Password must have lowercase',
+                                    hasUpper: v => /[A-Z]/.test(v) || 'Password must have uppercase',
+                                    hasNumber: v => /\d/.test(v) || 'Password must have a number',
+                                    hasSpecial: v => /[@$!%*?&]/.test(v) || 'Password must have a special character'
+                                }
+                            })} className="input" placeholder="Password" />
+                            {/* button sits inside the relative wrapper, pinned right */}
+                                                        <button
+                                                            type="button"         // ← prevents form submit
+                                                            onClick={() => togglePasswordVisibility((prev) => !prev)}
+                                                            className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                                                            aria-label={showPassword ? "Hide password" : "Show password"}
+                                                        >
+                                                            {showPassword
+                                                                ? <AiOutlineEyeInvisible size={18} />
+                                                                : <AiOutlineEye size={18} />}
+                                                        </button>
+                        </div>
+                        {/* error message */}
+                        {errors.password && <p className="text-red-500">{errors.password.message}</p>} 
                         <button className="btn btn-primary mt-2 text-secondary">Register</button>
                     </fieldset>
                     <p className='text-base-content'>Already have an account? <Link to={'/auth/login'} className='text-[#8FA748] link-hover'>Login</Link> </p>

@@ -194,7 +194,7 @@ const SendParcel = () => {
                             {/* receiver district */}
                             <label className="label text-neutral font-semibold text-[16px]">Receiver District</label>
                             <select defaultValue="Select receiver district" {...register('receiverDistrict')} className="select w-full">
-                                <option disabled='true'>Select receiver district</option>
+                                <option disabled={true}>Select receiver district</option>
                                 {
                                     districtsByRegion(receiverRegion).map((district, i) => <option key={i} value={district}>{district}</option>)
                                 }

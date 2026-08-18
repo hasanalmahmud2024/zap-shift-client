@@ -2,30 +2,43 @@ import React from 'react';
 import agentPendingImg from '../../assets/agent-pending.png'
 import { useForm, useWatch } from 'react-hook-form';
 import useAuth from '../../hooks/useAuth';
-import { useLoaderData, useNavigate } from 'react-router';
+import { useLoaderData } from 'react-router';
 import useAxiosSecure from '../../hooks/useAxiosSecure';
+import Swal from 'sweetalert2';
 
 const BeRider = () => {
     const { register, handleSubmit, control, formState: { errors } } = useForm();
     const { user } = useAuth();
-    const navigate = useNavigate();
     const axiosSecure = useAxiosSecure();
 
     const serviceCenters = useLoaderData();
     const regionsDuplicate = serviceCenters.map(c => c.region);
     const regions = [...new Set(regionsDuplicate)];
 
-    // const riderRegion = watch('riderRegion'); // Compilation Skipped: Use of incompatible library
     const riderRegion = useWatch({ control, name: 'riderRegion' });
 
-    const districtsByRegion = region => {
-        const regionDistricts = serviceCenters.filter(c => c.region === region);
+    const districtsByRegion = riderRegion => {
+        const regionDistricts = serviceCenters.filter(c => c.region === riderRegion);
         const districts = regionDistricts.map(c => c.district);
         return districts;
     }
 
     const handleRiderForm = (data) => {
         console.log('form data', data);
+
+        axiosSecure.post('/rider', data)
+            .then(res => {
+                if (res.data.insertedId) {
+                    Swal.fire({
+                        position: 'top-end',
+                        title: 'Application Submitted',
+                        text: "Application has been submitted successfully, we will reach out to you within 14 days",
+                        icon: "success",
+                        showConfirmButton: false,
+                        timer: 1500,
+                    });
+                }
+            }).catch(error => console.log(error))
     }
 
     return (
@@ -47,19 +60,28 @@ const BeRider = () => {
                                     <fieldset className="fieldset">
                                         {/* rider name */}
                                         <label className="label text-neutral font-semibold text-[16px]">Your Name</label>
-                                        <input type="text" {...register('name', { required: 'Name required' })} className="input w-full" placeholder="Your Name" />
+                                        <input type="text" {...register('name', { required: 'Name required' })} defaultValue={user?.displayName} className="input w-full" placeholder="Your Name" />
                                         {errors.name && <p className="text-red-500">{errors.name.message}</p>}
 
                                         {/* driving license number */}
                                         <label className="label text-neutral font-semibold text-[16px]">Driving License Number</label>
                                         <input type="number" {...register('drivingLicense', { required: 'Driving License Number required' })} className="input w-full" placeholder="Driving License Number" />
                                         {errors.drivingLicense && <p className="text-red-500">{errors.drivingLicense.message}</p>}
-                                        
+
+                                        {/* NID */}
+                                        <label className="label text-neutral font-semibold text-[16px]">National Identification Number</label>
+                                        <input type="number" {...register('nidNumber', { required: 'NID Number required' })} className="input w-full" placeholder="NID Number" />
+                                        {errors.nidNumber && <p className="text-red-500">{errors.nidNumber.message}</p>}
+
+                                        {/* bike information */}
+                                        <label className="label text-neutral font-semibold text-[16px]">Bike Information</label>
+                                        <input type="text" {...register('bikeInfo')} className="input w-full" placeholder="bike information" />
+
                                         {/* rider email */}
                                         <label className="label text-neutral font-semibold text-[16px]">Your Email</label>
-                                        <input type="email" {...register('email', { required: 'Email required' })} className="input w-full" placeholder="Your Email" />
+                                        <input type="email" {...register('email', { required: 'Email required' })} defaultValue={user?.email} className="input w-full" placeholder="Your Email" />
                                         {errors.email && <p className="text-red-500">{errors.email.message}</p>}
-                                   
+
                                         {/* rider region */}
                                         <label className="label text-neutral font-semibold text-[16px]">Rider Region</label>
                                         <select defaultValue="Select rider region" {...register('riderRegion')} className="select w-full">
@@ -83,7 +105,7 @@ const BeRider = () => {
                                         <input type="text" {...register('riderAddress')} className="input w-full" placeholder="Address" />
 
                                         {/* Rider Phone no */}
-                                        <label className="label text-neutral font-semibold text-[16px]">Rider Phone no</label>
+                                        <label className="label text-neutral font-semibold text-[16px]">Phone</label>
                                         <input type="number" {...register('riderPhone')} className="input w-full" placeholder="Rider Phone no" />
 
                                         {/* more about yourself */}
@@ -91,7 +113,7 @@ const BeRider = () => {
                                         <textarea type="text" {...register('about-rider')} className="textarea w-full" placeholder="Tell us about yourself" />
 
 
-                                        <button className="btn btn-primary mt-2 text-secondary">Submit</button>
+                                        <button className="btn btn-primary mt-2 text-secondary">Apply</button>
                                     </fieldset>
                                 </form>
                             </div>

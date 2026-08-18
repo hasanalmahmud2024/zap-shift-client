@@ -19,6 +19,8 @@ import PaymentCancel from "../pages/Dashboard/Payment/PaymentCancel";
 import PaymentHistory from "../pages/Dashboard/PaymentHistory/PaymentHistory";
 import Profile from "../pages/Dashboard/Profile/Profile";
 import UserDashboard from "../pages/Dashboard/UserDashboard/UserDashboard";
+import RiderApproval from "../pages/Dashboard/RiderApprovral/RiderApproval";
+import UserManagement from "../pages/Dashboard/UserManagement/UserManagement";
 
 export const router = createBrowserRouter([
     {
@@ -108,7 +110,12 @@ export const router = createBrowserRouter([
                 Component: PaymentCancel,
             },
             {
-
+                path: '/dashboard/rider-approval',
+                element: <RiderApproval></RiderApproval>
+            },
+            {
+                path: '/dashboard/user-management',
+                element: <UserManagement></UserManagement>
             },
             {
                 path: '/dashboard/*',
