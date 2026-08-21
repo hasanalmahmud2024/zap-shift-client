@@ -1,17 +1,18 @@
 import { useQuery } from '@tanstack/react-query';
-import React from 'react';
+import React, { useState } from 'react';
 import useAxiosSecure from '../../../hooks/useAxiosSecure';
-import { FaUserShield, FaUserSlash } from "react-icons/fa";
+import { FaSearch, FaUserShield, FaUserSlash } from "react-icons/fa";
 import Swal from 'sweetalert2';
 
 
 const UserManagement = () => {
     const axiosSecure = useAxiosSecure();
+    const [searchText, setSearchText] = useState('');
 
     const { refetch, data: users = [] } = useQuery({
-        queryKey: ['users'],
+        queryKey: ['users', searchText],
         queryFn: async () => {
-            const res = await axiosSecure.get(`/users`);
+            const res = await axiosSecure.get(`/users?searchText=${searchText}`);
             return res.data;
         }
     })
@@ -75,9 +76,15 @@ const UserManagement = () => {
 
     return (
         <div>
-
             <h2 className="text-4xl text-center font-bold my-6">Manage Users: ({users.length})</h2>
 
+            {/* search input field */}
+            <label className="input m -3">
+                <FaSearch />
+                <input onChange={(e)=> setSearchText(e.target.value)} type="search" required placeholder="Search User" />
+            </label>
+
+            {/* users data in table */}
             <div className="overflow-x-auto">
                 <div className="overflow-x-auto">
                     <table className="table">
