@@ -21,6 +21,7 @@ import Profile from "../pages/Dashboard/Profile/Profile";
 import UserDashboard from "../pages/Dashboard/UserDashboard/UserDashboard";
 import RiderApproval from "../pages/Dashboard/RiderApprovral/RiderApproval";
 import UserManagement from "../pages/Dashboard/UserManagement/UserManagement";
+import AdminRoute from "./AdminRoute";
 
 export const router = createBrowserRouter([
     {
@@ -111,11 +112,11 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/dashboard/rider-approval',
-                element: <RiderApproval></RiderApproval>
+                element: <AdminRoute><RiderApproval></RiderApproval></AdminRoute>
             },
             {
                 path: '/dashboard/user-management',
-                element: <UserManagement></UserManagement>
+                element: <AdminRoute><UserManagement></UserManagement></AdminRoute>
             },
             {
                 path: '/dashboard/*',

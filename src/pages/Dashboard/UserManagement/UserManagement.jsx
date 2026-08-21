@@ -28,7 +28,7 @@ const UserManagement = () => {
         })
             .then(result => {
                 if (result.isConfirmed) {
-                    axiosSecure.patch(`/users/${user._id}`, roleInfo)
+                    axiosSecure.patch(`/users/${user._id}/role`, roleInfo)
                         .then(res => {
                             console.log(res.data);
 
@@ -57,7 +57,7 @@ const UserManagement = () => {
             confirmButtonText: "Yes, remove!"
         }).then(res => {
             if (res.isConfirmed) {
-                axiosSecure.patch(`/users/${user._id}`, roleInfo)
+                axiosSecure.patch(`/users/${user._id}/role`, roleInfo)
                     .then(res => {
                         console.log(res.data);
                         if (res.data.modifiedCount) {

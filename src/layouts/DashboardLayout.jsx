@@ -5,8 +5,11 @@ import { TbTruckDelivery } from "react-icons/tb";
 import { MdDashboardCustomize, MdDirectionsBike } from "react-icons/md";
 import { FaHistory, FaUsers } from 'react-icons/fa';
 import { CgProfile } from "react-icons/cg";
+import useRole from '../hooks/useRole';
 
 const DashboardLayout = () => {
+    const { role } = useRole();
+
     return (
         <div className="drawer md:drawer-open max-w-7xl mx-auto bg-base-300">
             <input id="my-drawer-4" type="checkbox" className="drawer-toggle" defaultChecked />
@@ -67,20 +70,26 @@ const DashboardLayout = () => {
                                 <span className="is-drawer-close:hidden">Payment History</span>
                             </NavLink>
                         </li>
-                        {/* List item: rider approval */}
-                        <li>
-                            <NavLink to={'/dashboard/rider-approval'} className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Rider Approve">
-                                <MdDirectionsBike />
-                                <span className="is-drawer-close:hidden">Rider Approval</span>
-                            </NavLink>
-                        </li>
-                        {/* List item: user management */}
-                        <li>
-                            <NavLink to={'/dashboard/user-management'} className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="User Management">
-                                <FaUsers />
-                                <span className="is-drawer-close:hidden">User Management</span>
-                            </NavLink>
-                        </li>
+
+                        {
+                            role === "admin" && <>
+                                {/* List item: rider approval */}
+                                <li>
+                                    <NavLink to={'/dashboard/rider-approval'} className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Rider Approve">
+                                        <MdDirectionsBike />
+                                        <span className="is-drawer-close:hidden">Rider Approval</span>
+                                    </NavLink>
+                                </li>
+                                {/* List item: user management */}
+                                <li>
+                                    <NavLink to={'/dashboard/user-management'} className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="User Management">
+                                        <FaUsers />
+                                        <span className="is-drawer-close:hidden">User Management</span>
+                                    </NavLink>
+                                </li>
+                            </>
+                        }
+
                         {/* List item: Settings */}
                         <li>
                             <button className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Settings">
