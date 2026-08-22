@@ -91,9 +91,11 @@ const RiderApproval = () => {
                             <th>Name</th>
                             <th>Email</th>
                             <th>Region</th>
+                            <th>District</th>
                             <th>Date</th>
                             <th>Details</th>
-                            <th>Status</th>
+                            <th>Applicaton Status</th>
+                            <th>Work Status</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -106,6 +108,7 @@ const RiderApproval = () => {
                                     <td>{rider.name}</td>
                                     <td>{rider.email}</td>
                                     <td>{rider.riderRegion}</td>
+                                    <td>{rider.riderDistrict}</td>
                                     <td>{new Date(rider.createdAt).toLocaleString('en-GB')}</td>
                                     <td>
                                         <button className="btn text-xs">Details</button>
@@ -115,6 +118,7 @@ const RiderApproval = () => {
                                             ? "text-green-800" : rider.status === 'pending' && "text-red-600"
                                             }`}>{rider.status}</p>
                                     </td>
+                                    <td>{rider.workStatus}</td>
                                     <td className='flex gap-2 justify-center'>
                                         <button onClick={() => handleApproval(rider)} className={rider.status === "Approved" ? "hidden" : "btn btn-sm text-lg btn-success"}>
                                             <FaUserCheck />

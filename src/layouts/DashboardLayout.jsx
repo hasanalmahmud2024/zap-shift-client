@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet } from 'react-router';
 import Logo from '../components/Logo/Logo';
 import { TbTruckDelivery } from "react-icons/tb";
 import { MdDashboardCustomize, MdDirectionsBike } from "react-icons/md";
-import { FaHistory, FaUsers } from 'react-icons/fa';
+import { FaHistory, FaUserPlus, FaUsers } from 'react-icons/fa';
 import { CgProfile } from "react-icons/cg";
 import useRole from '../hooks/useRole';
 
@@ -75,9 +75,16 @@ const DashboardLayout = () => {
                             role === "admin" && <>
                                 {/* List item: rider approval */}
                                 <li>
-                                    <NavLink to={'/dashboard/rider-approval'} className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Rider Approve">
+                                    <NavLink to={'/dashboard/rider-approval'} className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Rider Approval">
                                         <MdDirectionsBike />
                                         <span className="is-drawer-close:hidden">Rider Approval</span>
+                                    </NavLink>
+                                </li>
+                                {/* List item: assign rider */}
+                                <li>
+                                    <NavLink to={'/dashboard/assign-rider'} className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Assign Rider">
+                                        <FaUserPlus />
+                                        <span className="is-drawer-close:hidden">Assign Rider</span>
                                     </NavLink>
                                 </li>
                                 {/* List item: user management */}
